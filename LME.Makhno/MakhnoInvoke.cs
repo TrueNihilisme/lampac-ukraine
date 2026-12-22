@@ -40,7 +40,10 @@ namespace LME.Makhno
             if (string.IsNullOrWhiteSpace(imdbId))
                 return null;
 
-            string url = $"{WormholeHost}?imdb_id={imdbId}";
+            string baseUrl = string.IsNullOrWhiteSpace(_init?.host) ? WormholeHost.TrimEnd('/') : _init.host.TrimEnd('/');
+            string url = Uri.TryCreate(baseUrl, UriKind.Absolute, out var parsedUri) && parsedUri.AbsolutePath.Length > 1
+                ? $"{baseUrl}?imdb_id={Uri.EscapeDataString(imdbId)}"
+                : $"{baseUrl}/?imdb_id={Uri.EscapeDataString(imdbId)}";
             try
             {
                 var headers = new List<HeadersModel>()
