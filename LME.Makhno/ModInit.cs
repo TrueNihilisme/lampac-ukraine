@@ -24,7 +24,7 @@ namespace LME.Makhno
 {
     public class ModInit : IModuleLoaded
     {
-        public static double Version => 3.2;
+        public static double Version => 3.3;
 
         public static OnlinesSettings Makhno;
         public static bool ApnHostProvided;
@@ -40,7 +40,7 @@ namespace LME.Makhno
         /// </summary>
         public void Loaded(InitspaceModel initspace)
         {
-            Makhno = new OnlinesSettings("LME.Makhno", "https://wh.lme.isroot.in", streamproxy: false, useproxy: false)
+            Makhno = new OnlinesSettings("LME.Makhno", "https://makhno.shares.zrok.io", streamproxy: false, useproxy: false)
             {
                 displayname = "Махно",
                 displayindex = 0,

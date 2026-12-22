@@ -16,7 +16,7 @@ namespace LME.Makhno
 {
     public class MakhnoInvoke
     {
-        private const string WormholeHost = "https://wh.lme.isroot.in/";
+        private const string WormholeHost = "https://makhno.shares.zrok.io/";
 
         private static readonly Regex Quality4kRegex = new Regex(@"(^|[^0-9])(2160p?)([^0-9]|$)|\b4k\b|\buhd\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
@@ -45,7 +45,8 @@ namespace LME.Makhno
             {
                 var headers = new List<HeadersModel>()
                 {
-                    new HeadersModel("User-Agent", Http.UserAgent)
+                    new HeadersModel("User-Agent", Http.UserAgent),
+                    new HeadersModel("skip_zrok_interstitial", "1")
                 };
 
                 string response = await HttpHelper.GetAsync(_httpHydra, _init, url, headers, _proxyManager);
